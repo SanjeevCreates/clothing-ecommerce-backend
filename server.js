@@ -14,10 +14,11 @@ connectDB();
 const app = express();
 
 // CORS configuration
+// CORS configuration
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
-  'https://clothing-ecommerce-frontend-liart.vercel.app/' // Replace with your actual Vercel frontend URL
+  'https://clothing-ecommerce-frontend-liart.vercel.app/' // Your actual Vercel URL
 ];
 
 app.use(cors({
@@ -33,6 +34,7 @@ app.use(cors({
   },
   credentials: true
 }));
+
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
