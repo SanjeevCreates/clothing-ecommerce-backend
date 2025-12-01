@@ -13,12 +13,12 @@ connectDB();
 
 const app = express();
 
-// CORS configuration
-// CORS configuration
+// CORS configuration - Allow your Vercel frontend
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
-  'https://clothing-ecommerce-frontend-liart.vercel.app/' // Your actual Vercel URL
+  'https://clothing-ecommerce-frontend-lmfrk6vjr-sanjus-projects-ea56b2dc.vercel.app',
+  /https:\/\/clothing-ecommerce-frontend-.*\.vercel\.app$/ // This regex allows all Vercel preview URLs
 ];
 
 app.use(cors({
@@ -26,7 +26,18 @@ app.use(cors({
     // Allow requests with no origin (like mobile apps, Postman, or curl)
     if (!origin) return callback(null, true);
     
-    if (allowedOrigins.indexOf(origin) !== -1) {
+    // Check if origin is in allowed list
+    const isAllowed = allowedOrigins.some(allowedOrigin => {
+      if (typeof allowedOrigin === 'string') {
+        return origin === allowedOrigin;
+      }
+      if (allowedOrigin instanceof RegExp) {
+        return allowedOrigin.test(origin);
+      }
+      return false;
+    });
+    
+    if (isAllowed) {
       callback(null, true);
     } else {
       callback(new Error('Not allowed by CORS'));
@@ -34,7 +45,6 @@ app.use(cors({
   },
   credentials: true
 }));
-
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
